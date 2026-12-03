@@ -14,7 +14,7 @@ const keys = () => within(screen.getByRole('group', { name: 'letters' })).getAll
 test('the header links to each mode and marks the current one', () => {
   renderAt('/listen')
   const nav = screen.getByRole('navigation', { name: 'site' })
-  expect(within(nav).getAllByRole('link').map((l) => l.textContent)).toEqual(['lessons', 'listen', 'test'])
+  expect(within(nav).getAllByRole('link').map((l) => l.textContent)).toEqual(['lessons', 'listen', 'send', 'test', 'translate'])
   expect(within(nav).getByRole('link', { name: 'listen' })).toHaveAttribute('aria-current', 'page')
 })
 

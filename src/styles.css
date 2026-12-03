@@ -62,9 +62,9 @@ main { flex: 1; display: flex; flex-direction: column; }
 .lesson-list { width: 100%; }
 .lesson-list ol { display: grid; grid-template-columns: repeat(6, 1fr); row-gap: 16px; font-size: 26px; }
 .lesson-list li { position: relative; background: var(--thread); }
-.lesson-list .pair { grid-column: span 2; }
+.lesson-list li { grid-column: span var(--size); }
 .lesson-list a { position: relative; display: grid; padding: 0 8px; text-decoration: none; }
-.lesson-list .pair a { grid-template-columns: 1fr 1fr; gap: 16px; }
+.lesson-list a { grid-template-columns: repeat(var(--size), 1fr); gap: 16px; }
 .lesson-list a:hover .bead, .lesson-list [aria-current] .bead { outline: 3px solid var(--ink); }
 .tick { position: absolute; right: 2px; top: -6px; width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: var(--ink); fill: none; stroke: var(--bead); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -109,6 +109,29 @@ main { flex: 1; display: flex; flex-direction: column; }
 .feedback-trap { position: absolute; left: -9999px; }
 .primary:disabled { background: var(--dim); color: var(--ink); cursor: default; }
 
+/* send */
+.send .slots span[aria-current] .bead { outline: 3px solid var(--ink); }
+.send .slots > span { width: 64px; }
+.send .slots .bead { width: 100%; font-size: 36px; }
+.key { width: min(100%, 320px); height: 104px; border-radius: 32px; background: var(--bead); box-shadow: inset 0 -10px 0 var(--bead-edge); padding-bottom: 10px; font-size: 22px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.key.down { background: var(--gold); box-shadow: inset 0 -4px 0 var(--gold-edge); padding: 6px 0 0; }
+.sent-space { width: min(100%, 360px); min-height: 60px; }
+.sent { display: grid; gap: 8px; }
+.sent-row { display: grid; grid-template-columns: 48px 1fr; align-items: center; gap: 10px; text-align: left; }
+.sent-strand { position: relative; height: 24px; background: var(--thread); }
+.sent-strand i { position: absolute; top: 2px; height: 20px; border-radius: 10px; background: var(--dit); }
+.sent-strand .dah { background: var(--dah); }
+
+/* translate */
+.mode > .feedback-field { width: min(100%, 520px); text-align: left; }
+.message { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 36px; }
+.word { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.word > span { display: grid; justify-items: center; gap: 4px; font-size: 22px; font-weight: 600; }
+.message .rhythm i { width: 14px; height: 14px; }
+.message .rhythm .dah { width: 32px; }
+.dots { max-width: 100%; overflow-wrap: anywhere; letter-spacing: 0.08em; }
+.mode .lesson-tools { width: 100%; margin-top: auto; }
+
 /* lesson */
 .lesson { flex: 1; display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 720px; margin: 0 auto; }
 .lesson > header, .lesson-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
@@ -131,9 +154,16 @@ main { flex: 1; display: flex; flex-direction: column; }
 .icon { width: 48%; transform: translateY(0.025em); fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .icon[data-icon='play'] { fill: var(--ink); }
 .prompt:hover .bead { filter: brightness(0.97); }
-.cards { display: flex; justify-content: center; gap: 24px; }
+.cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
 .card { display: grid; justify-items: center; gap: 6px; }
 .card .rhythm { margin: 8px 0; }
+/* Numbers and punctuation come several at a time with long rhythms, so they're listed in rows. */
+.cards:has(i:nth-child(5)) { flex-direction: column; gap: 14px; }
+.cards:has(i:nth-child(5)) .card { grid-template-columns: auto 1fr; gap: 0 20px; justify-items: start; text-align: left; }
+.cards:has(i:nth-child(5)) .prompt { grid-row: span 3; gap: 4px; }
+.cards:has(i:nth-child(5)) .prompt .bead { width: 76px; font-size: 46px; }
+.cards .strand:has(i:nth-child(5)) i { width: 13px; height: 18px; }
+.cards .strand:has(i:nth-child(5)) .dah { width: 26px; }
 .spoken { font-size: 24px; }
 .card strong { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 
@@ -185,9 +215,17 @@ main { flex: 1; display: flex; flex-direction: column; }
 @media (max-width: 600px) {
   .site { padding-bottom: 24px; }
   .site-header a { min-height: 44px; }
+  /* Five modes fit on one line; the site name is the way home. */
+  .site-header, .site-header nav { gap: clamp(8px, 3vw, 14px); font-size: clamp(14px, 4.2vw, 18px); }
+  .site-header nav [href='/'] { display: none; }
   /* A lesson fills the screen; the footer is a scroll away. */
   .lesson { gap: 10px; min-height: calc(100dvh - 54px); }
   .lesson section { gap: 8px; }
+  .lesson h1 { font-size: 20px; }
+  .cards:has(i:nth-child(5)) .spoken { font-size: 20px; white-space: nowrap; }
+  .message { gap: 14px 24px; }
+  .message .rhythm i { width: 11px; height: 13px; }
+  .message .rhythm .dah { width: 24px; }
   .ask .prompt { gap: 4px; }
   .ask .prompt .bead { width: 80px; font-size: 50px; }
   .ask .listen { gap: 4px; }
@@ -197,6 +235,7 @@ main { flex: 1; display: flex; flex-direction: column; }
   /* Ten across, like a phone's own keyboard. */
   .keyboard > div { flex-wrap: nowrap; gap: 5px; }
   .keyboard button { width: calc((100% - 45px) / 10); }
+  .keyboard:has(> div:nth-of-type(4)) .bead { height: 38px; }
   .keyboard .bead { width: 100%; height: 44px; aspect-ratio: auto; border-radius: 9px; font-size: 22px; }
   .ask .rhythm { gap: 6px; }
   .ask .strand { gap: 2px; padding: 0 3px; }

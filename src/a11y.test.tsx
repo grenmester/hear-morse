@@ -13,7 +13,7 @@ const problems = async (container: HTMLElement) => {
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)
 }
 
-test.each(['/', '/listen', '/test', '/feedback'])('%s has no detectable accessibility problems', async (path) => {
+test.each(['/', '/listen', '/send', '/test', '/translate', '/feedback', '/learn/31'])('%s has no detectable accessibility problems', async (path) => {
   expect(await problems(renderAt(path).container)).toEqual([])
 })
 

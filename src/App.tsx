@@ -7,7 +7,9 @@ import FeedbackPage from './pages/FeedbackPage'
 import HomePage from './pages/HomePage'
 import LessonPage from './pages/LessonPage'
 import ListenPage from './pages/ListenPage'
+import SendPage from './pages/SendPage'
 import TestPage from './pages/TestPage'
+import TranslatePage from './pages/TranslatePage'
 
 export function AppRoutes() {
   return (
@@ -17,6 +19,8 @@ export function AppRoutes() {
           <Route path="/" element={<HomePage />} />
           <Route path="/learn/:id" element={<LessonPage />} />
           <Route path="/listen" element={<ListenPage />} />
+          <Route path="/send" element={<SendPage />} />
+          <Route path="/translate" element={<TranslatePage />} />
           <Route path="/test" element={<TestPage />} />
           <Route path="/feedback" element={<FeedbackPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />

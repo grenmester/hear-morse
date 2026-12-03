@@ -25,7 +25,9 @@ export default function Layout() {
             lessons
           </NavLink>
           <NavLink to="/listen">listen</NavLink>
+          <NavLink to="/send">send</NavLink>
           <NavLink to="/test">test</NavLink>
+          <NavLink to="/translate">translate</NavLink>
         </nav>
       </header>
       <main id="main" tabIndex={-1}>

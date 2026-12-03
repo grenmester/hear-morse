@@ -8,7 +8,7 @@ const read = (path: string) => readFileSync(path, 'utf8')
 
 test('the sitemap lists every page people should find', () => {
   const listed = [...read('public/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])
-  const pages = ['/', '/listen', '/test', ...COURSE.map((l) => `/learn/${l.id}`)]
+  const pages = ['/', '/listen', '/send', '/test', '/translate', ...COURSE.map((l) => `/learn/${l.id}`)]
   expect(listed).toEqual(pages.map((p) => SITE.url + p))
 })
 

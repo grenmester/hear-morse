@@ -2,7 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hear-morse.vercel.app/</loc></url>
   <url><loc>https://hear-morse.vercel.app/listen</loc></url>
+  <url><loc>https://hear-morse.vercel.app/send</loc></url>
   <url><loc>https://hear-morse.vercel.app/test</loc></url>
+  <url><loc>https://hear-morse.vercel.app/translate</loc></url>
   <url><loc>https://hear-morse.vercel.app/learn/1</loc></url>
   <url><loc>https://hear-morse.vercel.app/learn/2</loc></url>
   <url><loc>https://hear-morse.vercel.app/learn/3</loc></url>
@@ -28,4 +30,10 @@
   <url><loc>https://hear-morse.vercel.app/learn/23</loc></url>
   <url><loc>https://hear-morse.vercel.app/learn/24</loc></url>
   <url><loc>https://hear-morse.vercel.app/learn/25</loc></url>
+  <url><loc>https://hear-morse.vercel.app/learn/26</loc></url>
+  <url><loc>https://hear-morse.vercel.app/learn/27</loc></url>
+  <url><loc>https://hear-morse.vercel.app/learn/28</loc></url>
+  <url><loc>https://hear-morse.vercel.app/learn/29</loc></url>
+  <url><loc>https://hear-morse.vercel.app/learn/30</loc></url>
+  <url><loc>https://hear-morse.vercel.app/learn/31</loc></url>
 </urlset>
