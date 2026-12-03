@@ -5,7 +5,7 @@ import Results, { GOOD_SCORE } from '../../components/Results'
 import { nextPath, type Lesson } from '../../content/course'
 import { score, type Tally } from '../../lib/tally'
 import { useKeys } from '../../lib/useKeys'
-import CopyRound from './CopyRound'
+import LessonCopy from './LessonCopy'
 
 interface Props {
   lesson: Lesson
@@ -15,7 +15,7 @@ interface Props {
 
 export default function CopyStep({ lesson, onComplete, onPractice }: Props) {
   const [tally, setTally] = useState<Tally | null>(null)
-  if (!tally) return <CopyRound lesson={lesson} count={5} onDone={setTally} />
+  if (!tally) return <LessonCopy lesson={lesson} count={5} pace="stop" onDone={setTally} />
   return <CopyResults lesson={lesson} tally={tally} onComplete={onComplete} onPractice={onPractice} />
 }
 

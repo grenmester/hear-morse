@@ -3,12 +3,12 @@ import NextLink from '../../components/NextLink'
 import Results from '../../components/Results'
 import type { Lesson } from '../../content/course'
 import type { Tally } from '../../lib/tally'
-import CopyRound from './CopyRound'
+import LessonCopy from './LessonCopy'
 
 /** A longer round that keeps going after mistakes and is scored at the end. */
 export default function PracticeStep({ lesson, onAgain }: { lesson: Lesson; onAgain: () => void }) {
   const [tally, setTally] = useState<Tally | null>(null)
-  if (!tally) return <CopyRound lesson={lesson} count={10} keepGoing onDone={setTally} />
+  if (!tally) return <LessonCopy lesson={lesson} count={10} pace="keep going" onDone={setTally} />
   return (
     <Results tally={tally}>
       <NextLink lesson={lesson} primary />

@@ -4,7 +4,10 @@ import { WORDS } from '../content/words'
 import { pickGroups } from './groups'
 import { seededRng } from './rng'
 
-const groups = (id: number, count: number, seed = 1) => pickGroups(getLesson(id)!, count, seededRng(seed))
+const groups = (id: number, count: number, seed = 1) => {
+  const lesson = getLesson(id)!
+  return pickGroups(lettersUpTo(lesson), count, seededRng(seed), lesson.letters)
+}
 
 test.each(COURSE.map((l) => l.id))('lesson %i only uses letters learned so far', (id) => {
   const known = new Set<string>(lettersUpTo(getLesson(id)!))
