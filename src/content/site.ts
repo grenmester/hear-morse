@@ -1,6 +1,8 @@
 /** Who and what this site is. */
 export const SITE = {
   name: 'hear-morse',
+  url: 'https://hear-morse.vercel.app',
+  repo: 'https://github.com/grenmester/hear-morse',
   author: {
     name: 'Jacky Lee',
     handle: 'grenmester',

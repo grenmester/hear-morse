@@ -41,6 +41,8 @@ export interface Prompt {
   text: string
   shown: number
   playing: boolean
+  /** False until the first sound, which the browser may hold back until a tap. */
+  started: boolean
   replay: () => void
 }
 
@@ -53,5 +55,5 @@ export function usePrompt(text: string, turn: unknown, lead?: number): Prompt {
   const { showIt } = useSettings().settings
   const replay = useCallback(() => play(text), [play, text])
   useEffect(() => play(text, lead), [play, text, turn, lead, showIt])
-  return { text, shown, playing, replay }
+  return { text, shown, playing, started: shown !== Infinity, replay }
 }

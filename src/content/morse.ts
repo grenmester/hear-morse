@@ -7,6 +7,8 @@ export const MORSE = {
 
 export type Letter = keyof typeof MORSE
 
+export const LETTERS = Object.keys(MORSE) as Letter[]
+
 /** How a letter is said aloud, e.g. "di-dah" for A. A dit is "di" unless it comes last. */
 export function spoken(letter: Letter): string {
   const code = [...MORSE[letter]]

@@ -19,10 +19,10 @@ export default function Listen({ prompt, answer }: Props) {
     <div className="listen">
       <button type="button" className="prompt" onClick={prompt.replay}>
         <Bead look={answer ? 'gold' : undefined}>{answer ?? <Icon name={prompt.playing ? 'play' : 'replay'} />}</Bead>
-        <span>hear it again</span>
+        <span>{prompt.started ? 'hear it again' : 'hear it'}</span>
       </button>
       <SoundSwitches />
-      <div className="rhythm-row">{showIt && <Rhythm text={prompt.text} shown={prompt.shown} />}</div>
+      <div className="rhythm-row">{showIt && prompt.started && <Rhythm text={prompt.text} shown={prompt.shown} />}</div>
     </div>
   )
 }
