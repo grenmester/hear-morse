@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import { expect, test } from 'vitest'
 import { loadProgress, setComplete } from '../lib/progress'
 import { heard } from '../test/fakeAudio'
@@ -56,5 +56,9 @@ test('each page has its own title', () => {
 
 test.each(['/', '/learn/1'])('%s has a footer saying who made the site', (path) => {
   renderAt(path)
-  expect(screen.getByRole('contentinfo')).toHaveTextContent('made by Jacky Lee')
+  const footer = screen.getByRole('contentinfo')
+  expect(footer).toHaveTextContent('made by Jacky Lee')
+  for (const name of ['GitHub', 'X (Twitter)', 'LinkedIn']) {
+    expect(within(footer).getByRole('link', { name }).querySelector('svg')).toBeInTheDocument()
+  }
 })

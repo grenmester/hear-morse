@@ -1,6 +1,7 @@
 import type { MouseEvent } from 'react'
 import { Link, Outlet } from 'react-router'
 import { SITE } from '../content/site'
+import SocialLinks from './SocialLinks'
 
 /**
  * After a mouse click, drop focus from the button, so Space and Enter go back to meaning "hear it
@@ -26,13 +27,7 @@ export default function Layout() {
         <p>
           made by {SITE.author.name} ({SITE.author.handle})
         </p>
-        <ul>
-          {SITE.author.links.map(([name, href]) => (
-            <li key={name}>
-              <a href={href}>{name}</a>
-            </li>
-          ))}
-        </ul>
+        <SocialLinks />
         {/* Placeholders until the feedback form and the public repo exist. */}
         <p>feedback and source code: coming soon</p>
       </footer>

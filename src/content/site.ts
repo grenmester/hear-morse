@@ -4,11 +4,9 @@ export const SITE = {
   author: {
     name: 'Jacky Lee',
     handle: 'grenmester',
-    links: [
-      ['github', 'https://github.com/grenmester'],
-      ['x', 'https://x.com/grenmester'],
-      ['linkedin', 'https://www.linkedin.com/in/grenmester'],
-    ],
+    github: 'https://github.com/grenmester',
+    x: 'https://x.com/grenmester',
+    linkedin: 'https://www.linkedin.com/in/grenmester',
   },
   /** Prefix for every localStorage key, so sites sharing a domain don't collide. */
   storagePrefix: 'hear-morse',
