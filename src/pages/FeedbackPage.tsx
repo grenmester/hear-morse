@@ -1,8 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router'
-import { SITE } from '../content/site'
 import { loadProgress } from '../lib/progress'
-import { useTitle } from '../lib/useTitle'
 
 const TYPES = ['bug', 'feature', 'other'] as const
 
@@ -18,7 +16,6 @@ export default function FeedbackPage() {
   // Hidden from people; bots tend to fill it in.
   const [website, setWebsite] = useState('')
   const [status, setStatus] = useState<Status>('idle')
-  useTitle(`feedback · ${SITE.name}`)
 
   const send = async (e: FormEvent) => {
     e.preventDefault()

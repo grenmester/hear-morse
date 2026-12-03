@@ -47,9 +47,9 @@ test('progress can be reset, after a confirmation', () => {
 
 test('each page has its own title', () => {
   renderAt('/')
-  expect(document.title).toBe('hear-morse · learn morse code by ear')
+  expect(document.title).toBe('Learn Morse code by ear · hear-morse')
   fireEvent.click(screen.getByRole('link', { name: 'lesson 3: S' }))
-  expect(document.title).toBe('lesson 3: S · hear-morse')
+  expect(document.title).toBe('Learn S in Morse code · hear-morse')
 })
 
 test.each(['/', '/learn/1'])('%s has a footer saying who made the site', (path) => {

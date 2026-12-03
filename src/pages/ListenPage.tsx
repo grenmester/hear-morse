@@ -2,7 +2,6 @@ import { useState } from 'react'
 import LetterKeys from '../components/LetterKeys'
 import LetterSetPicker from '../components/LetterSetPicker'
 import Listen from '../components/Listen'
-import { SITE } from '../content/site'
 import { nameOf, type Letter } from '../content/morse'
 import { answerCard, createDeck, currentCard } from '../lib/deck'
 import { lettersFor } from '../lib/letterSet'
@@ -10,7 +9,6 @@ import { useAfter } from '../lib/useAfter'
 import { useKeys } from '../lib/useKeys'
 import { useLetterChoice } from '../lib/useLetterChoice'
 import { usePrompt } from '../lib/usePlayer'
-import { useTitle } from '../lib/useTitle'
 
 const RIGHT_PAUSE = 500
 
@@ -18,7 +16,6 @@ const RIGHT_PAUSE = 500
 export default function ListenPage() {
   const [choice, change] = useLetterChoice()
   const letters = lettersFor(choice)
-  useTitle(`listen: morse code flashcards · ${SITE.name}`)
   return (
     <div className="mode">
       <h1>listen</h1>

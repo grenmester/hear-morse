@@ -3,11 +3,9 @@ import Rhythm from '../components/Rhythm'
 import SoundSwitches from '../components/SoundSwitches'
 import SpeedSettings from '../components/SpeedSettings'
 import { codeFor } from '../content/morse'
-import { SITE } from '../content/site'
 import { toMorse, translate } from '../lib/translate'
 import { useAfter } from '../lib/useAfter'
 import { usePlayer } from '../lib/usePlayer'
-import { useTitle } from '../lib/useTitle'
 
 const MAX_LENGTH = 200
 
@@ -19,7 +17,6 @@ export default function TranslatePage() {
   const after = useAfter(message)
   const { text, skipped } = translate(message)
   const morse = toMorse(text)
-  useTitle(`translate text to morse code · ${SITE.name}`)
 
   const write = (next: string) => {
     cancel()

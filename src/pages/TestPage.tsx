@@ -4,13 +4,11 @@ import CopyRound from '../components/CopyRound'
 import LetterSetPicker from '../components/LetterSetPicker'
 import Results from '../components/Results'
 import type { Letter } from '../content/morse'
-import { SITE } from '../content/site'
 import { pickGroups } from '../lib/groups'
 import { lettersFor } from '../lib/letterSet'
 import { score, type Tally } from '../lib/tally'
 import { useKeys } from '../lib/useKeys'
 import { useLetterChoice } from '../lib/useLetterChoice'
-import { useTitle } from '../lib/useTitle'
 
 const COUNTS = [10, 25, 50] as const
 
@@ -26,7 +24,6 @@ export default function TestPage() {
   }
   const start = () => setRunning(true)
   useKeys({ onEnter: result ? stop : running ? undefined : start })
-  useTitle(`morse code copying test · ${SITE.name}`)
 
   return (
     <div className="mode">

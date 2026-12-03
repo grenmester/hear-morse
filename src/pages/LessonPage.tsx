@@ -3,9 +3,7 @@ import { Navigate, useParams } from 'react-router'
 import LessonSidebar from '../components/LessonSidebar'
 import SpeedSettings from '../components/SpeedSettings'
 import { lessonFromParam, lessonName, type Lesson } from '../content/course'
-import { SITE } from '../content/site'
 import { loadProgress, setComplete } from '../lib/progress'
-import { useTitle } from '../lib/useTitle'
 import CopyStep from './lesson/CopyStep'
 import DrillStep from './lesson/DrillStep'
 import MeetStep from './lesson/MeetStep'
@@ -29,7 +27,6 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
   const goTo = (next: Step) => setPlace({ step: next, run: run + 1 })
   const mark = (complete: boolean) => setCompleted(setComplete(lesson.id, complete))
   const done = completed.includes(lesson.id)
-  useTitle(`${lessonName(lesson)} · ${SITE.name}`)
 
   return (
     <div className="lesson">

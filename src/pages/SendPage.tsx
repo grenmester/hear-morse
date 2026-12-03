@@ -6,7 +6,6 @@ import Rhythm from '../components/Rhythm'
 import SentRhythm from '../components/SentRhythm'
 import SoundSwitches from '../components/SoundSwitches'
 import { MORSE, nameOf, type Letter } from '../content/morse'
-import { SITE } from '../content/site'
 import { pickGroups } from '../lib/groups'
 import { judge, START_DIT, type Press, type Verdict } from '../lib/keying'
 import { lettersFor } from '../lib/letterSet'
@@ -15,7 +14,6 @@ import { useAfter } from '../lib/useAfter'
 import { useKeyer } from '../lib/useKeyer'
 import { useLetterChoice } from '../lib/useLetterChoice'
 import { usePlayer } from '../lib/usePlayer'
-import { useTitle } from '../lib/useTitle'
 
 const KINDS = ['letters', 'words'] as const
 type Kind = (typeof KINDS)[number]
@@ -27,7 +25,6 @@ export default function SendPage() {
   const [choice, change] = useLetterChoice()
   const [kind, setKind] = useState<Kind>('letters')
   const letters = lettersFor(choice)
-  useTitle(`send: practice tapping morse code · ${SITE.name}`)
   return (
     <div className="mode">
       <h1>send</h1>

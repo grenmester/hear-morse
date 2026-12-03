@@ -1,6 +1,7 @@
 import type { MouseEvent } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { SITE } from '../content/site'
+import { usePageMeta } from '../lib/usePageMeta'
 import SocialLinks from './SocialLinks'
 
 /**
@@ -12,6 +13,7 @@ function releaseFocus(e: MouseEvent) {
 }
 
 export default function Layout() {
+  usePageMeta()
   const { pathname } = useLocation()
   return (
     <div className="site" onClick={releaseFocus}>

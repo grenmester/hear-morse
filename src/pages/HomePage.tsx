@@ -1,10 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import LessonList from '../components/LessonList'
-import { SITE } from '../content/site'
 import { loadProgress, nextLessonId, resetProgress } from '../lib/progress'
 import { useSettings } from '../lib/settings'
-import { useTitle } from '../lib/useTitle'
 
 export default function HomePage() {
   const [completed, setCompleted] = useState(loadProgress)
@@ -12,7 +10,6 @@ export default function HomePage() {
   const { change } = useSettings()
   const navigate = useNavigate()
   const next = `/learn/${nextLessonId(completed)}`
-  useTitle(`${SITE.name} · learn morse code by ear`)
 
   const reset = () => {
     resetProgress()
