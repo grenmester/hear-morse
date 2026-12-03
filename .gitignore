@@ -8,3 +8,5 @@ dist
 # Personal, local-only notes for working on this project
 CLAUDE.local.md
 notes/
+.playwright-mcp/
+.superpowers/
