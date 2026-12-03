@@ -1,5 +1,5 @@
 import { getLesson } from '../content/course'
-import { LETTERS, type Letter } from '../content/morse'
+import { CHARACTERS, LETTERS, type Letter } from '../content/morse'
 import { storageKey } from '../content/site'
 import { loadProgress } from './progress'
 import { readJson, writeJson } from './storage'
@@ -19,7 +19,7 @@ const KEY = storageKey('letters')
 
 export function learnedLetters(): Letter[] {
   const learned = loadProgress().flatMap((id) => getLesson(id)!.letters)
-  return LETTERS.filter((l) => learned.includes(l))
+  return CHARACTERS.filter((l) => learned.includes(l))
 }
 
 export const enough = (letters: Letter[]) => letters.length >= MIN_LETTERS
@@ -27,7 +27,7 @@ export const enough = (letters: Letter[]) => letters.length >= MIN_LETTERS
 export function loadChoice(): LetterChoice {
   const saved = (readJson(KEY) ?? {}) as { set?: unknown; custom?: unknown }
   const { custom } = saved
-  const picked = Array.isArray(custom) ? LETTERS.filter((l) => custom.includes(l)) : []
+  const picked = Array.isArray(custom) ? CHARACTERS.filter((l) => custom.includes(l)) : []
   if (saved.set === 'all' || saved.set === 'custom') return { set: saved.set, custom: picked }
   return { set: enough(learnedLetters()) ? 'learned' : 'all', custom: picked }
 }

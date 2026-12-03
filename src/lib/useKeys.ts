@@ -24,7 +24,11 @@ export function useKeys(keys: Keys) {
         onSpace()
       } else if (e.key === 'Enter' && !on('button, a')) onEnter?.()
       else if (e.key === 'Backspace') onBackspace?.()
-      else if (/^[a-z]$/i.test(e.key)) onLetter?.(e.key.toUpperCase())
+      else if (onLetter && /^[a-z0-9.,?]$/i.test(e.key)) {
+        // Some browsers search the page on punctuation keys.
+        e.preventDefault()
+        onLetter(e.key.toUpperCase())
+      }
     }
     window.addEventListener('keydown', listener)
     return () => window.removeEventListener('keydown', listener)

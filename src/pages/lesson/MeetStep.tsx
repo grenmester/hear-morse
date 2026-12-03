@@ -3,7 +3,7 @@ import Bead from '../../components/Bead'
 import Rhythm from '../../components/Rhythm'
 import SoundSwitches from '../../components/SoundSwitches'
 import { HOOKS, type Lesson } from '../../content/course'
-import { spoken } from '../../content/morse'
+import { nameOf, spoken } from '../../content/morse'
 import { useKeys } from '../../lib/useKeys'
 import { usePrompt } from '../../lib/usePlayer'
 
@@ -20,7 +20,7 @@ export default function MeetStep({ lesson, onDone }: { lesson: Lesson; onDone: (
             <button
               type="button"
               className="prompt"
-              aria-label={`play ${letter}`}
+              aria-label={`play ${nameOf(letter)}`}
               onClick={() => setPlaying({ letter, turn: playing.turn + 1 })}
             >
               <Bead>{letter}</Bead>

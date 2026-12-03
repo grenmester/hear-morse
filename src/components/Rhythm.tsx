@@ -1,20 +1,17 @@
-import { MORSE, type Letter } from '../content/morse'
+import { codeFor } from '../content/morse'
 
-/** The rhythm of some letters as short and long beads; the first `shown` are lit. */
+/** The rhythm of some characters as short and long beads; the first `shown` are lit. */
 export default function Rhythm({ text, shown }: { text: string; shown: number }) {
-  const letters = [...text] as Letter[]
+  let tone = 0
   return (
     <span className="rhythm" aria-hidden="true">
-      {letters.map((letter, i) => {
-        const before = letters.slice(0, i).reduce((n, l) => n + MORSE[l].length, 0)
-        return (
-          <span key={i} className="strand">
-            {[...MORSE[letter]].map((element, j) => (
-              <i key={j} className={`${element === '-' ? 'dah' : 'dit'}${before + j < shown ? ' on' : ''}`} />
-            ))}
-          </span>
-        )
-      })}
+      {[...text].map((char, i) => (
+        <span key={i} className="strand">
+          {[...codeFor(char)].map((element, j) => (
+            <i key={j} className={`${element === '-' ? 'dah' : 'dit'}${tone++ < shown ? ' on' : ''}`} />
+          ))}
+        </span>
+      ))}
     </span>
   )
 }

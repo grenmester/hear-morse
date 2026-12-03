@@ -27,3 +27,10 @@ test('slower spacing stretches the gap between letters but not the letters', () 
 test('spacing faster than the letters never squeezes the gap', () => {
   expect(ms('EE', 15, 25)).toEqual(ms('EE', 15, 15))
 })
+
+test('words are seven dits apart, and that gap stretches too', () => {
+  const at = (text: string, spacing: number) => ms(text, 20, spacing)
+  expect(at('E E', 20)[1][0] - at('E E', 20)[0][1]).toBe(420)
+  // 7/19 of the extra time, where letters get 3/19
+  expect(at('E E', 8)[1][0] - at('E E', 8)[0][1]).toBe(2078)
+})

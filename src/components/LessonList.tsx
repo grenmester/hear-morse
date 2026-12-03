@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { COURSE, lessonName } from '../content/course'
 import Bead from './Bead'
@@ -10,7 +11,7 @@ export default function LessonList({ completed, current }: { completed: number[]
         {COURSE.map((lesson) => {
           const done = completed.includes(lesson.id)
           return (
-            <li key={lesson.id} className={lesson.letters.length > 1 ? 'pair' : undefined}>
+            <li key={lesson.id} style={{ '--size': lesson.letters.length } as CSSProperties}>
               <Link
                 to={`/learn/${lesson.id}`}
                 aria-label={`${lessonName(lesson)}${done ? ', completed' : ''}`}

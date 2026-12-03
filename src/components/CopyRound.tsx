@@ -73,7 +73,7 @@ export default function CopyRound({ pool, groups, pace, onDone }: Props) {
         ))}
       </div>
       <p className="feedback" role="status">
-        {checked && (right ? 'right' : `that was ${group}. you typed ${typed}`)}
+        {checked && (right ? 'right' : `it was “${group}”, not “${typed}”`)}
       </p>
       <LetterKeys letters={pool} onLetter={type} disabled={stopped} />
       {/* Kept apart from the letters: a double-click on "continue" must not type one. */}

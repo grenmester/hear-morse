@@ -23,7 +23,7 @@ test('damaged saved progress is ignored', () => {
 test('the next lesson is the first unfinished one', () => {
   expect(nextLessonId([])).toBe(1)
   expect(nextLessonId([1, 3])).toBe(2)
-  expect(nextLessonId(COURSE.map((l) => l.id))).toBe(25)
+  expect(nextLessonId(COURSE.map((l) => l.id))).toBe(31)
 })
 
 test('progress works with storage blocked', () => {

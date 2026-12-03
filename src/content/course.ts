@@ -1,4 +1,4 @@
-import type { Letter } from './morse'
+import { MARKS, type Letter } from './morse'
 
 /** Letters in the order they're taught (a common Koch order). */
 const ORDER = [...'KMRSUAPTLOWINJEFYVGQZHBCDX'] as Letter[]
@@ -9,8 +9,11 @@ export interface Lesson {
   letters: Letter[]
 }
 
+/** Extras after the alphabet. */
+const NUMBERS = ['12', '34', '56', '78', '90'].map((pair) => [...pair] as Letter[])
+
 /** The first lesson teaches two letters, so there's something to tell apart; the rest add one. */
-export const COURSE: Lesson[] = [ORDER.slice(0, 2), ...ORDER.slice(2).map((l) => [l])].map((letters, i) => ({
+export const COURSE: Lesson[] = [ORDER.slice(0, 2), ...ORDER.slice(2).map((l) => [l]), ...NUMBERS, MARKS].map((letters, i) => ({
   id: i + 1,
   letters,
 }))
@@ -50,15 +53,33 @@ export const HOOKS: Record<Letter, Beat[]> = {
   X: beats('X-marks-the-SPOT'),
   Y: beats('YEL-low-YO-YO'),
   Z: beats('ZINC-ZOO-keep-er'),
+  '1': beats('just-ONE-MORE-LONG-NAP'),
+  '2': beats('for-the-TWO-BLUE-SHOES'),
+  '3': beats('there-are-the-THREE-BEARS'),
+  '4': beats('to-the-count-of-FOUR'),
+  '5': beats('pit-ter-pat-ter-pit'),
+  '6': beats('SIX-lit-tle-kit-tens'),
+  '7': beats("SNOW-WHITE-and-the-sev'n"),
+  '8': beats('EIGHT-BIG-ARMS-on-it'),
+  '9': beats('CATS-GET-NINE-LIVES-too'),
+  '0': beats('NO-NO-NO-NO-NO'),
+  '.': beats('the-END-the-END-the-END'),
+  ',': beats('HOLD-ON-for-a-SHORT-PAUSE'),
+  '?': beats('did-you-SAY-WHAT-to-me'),
 }
 
 export function getLesson(id: number): Lesson | undefined {
   return COURSE.find((l) => l.id === id)
 }
 
+/** What a lesson teaches, e.g. "K and M". */
+export function lessonTopic(lesson: Lesson): string {
+  return lesson.letters === MARKS ? 'punctuation' : lesson.letters.join(' and ')
+}
+
 /** e.g. "lesson 1: K and M". */
 export function lessonName(lesson: Lesson): string {
-  return `lesson ${lesson.id}: ${lesson.letters.join(' and ')}`
+  return `lesson ${lesson.id}: ${lessonTopic(lesson)}`
 }
 
 /** The lesson named in an address. */

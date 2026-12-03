@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { LETTERS } from '../content/morse'
+import { CHARACTERS, nameOf } from '../content/morse'
 import { enough, learnedLetters, type LetterChoice, type LetterSet } from '../lib/letterSet'
 import Bead from './Bead'
 import Choices from './Choices'
@@ -21,11 +21,11 @@ export default function LetterSetPicker({ choice, onChange }: { choice: LetterCh
       {set === 'custom' && (
         <>
           <div className="letter-picker" role="group" aria-label="pick letters">
-            {LETTERS.map((letter) => {
+            {CHARACTERS.map((letter) => {
               const on = custom.includes(letter)
-              const next = LETTERS.filter((l) => (l === letter ? !on : custom.includes(l)))
+              const next = CHARACTERS.filter((l) => (l === letter ? !on : custom.includes(l)))
               return (
-                <button key={letter} type="button" aria-label={`use ${letter}`} aria-pressed={on} onClick={() => onChange({ set, custom: next })}>
+                <button key={letter} type="button" aria-label={`use ${nameOf(letter)}`} aria-pressed={on} onClick={() => onChange({ set, custom: next })}>
                   <Bead look={on ? 'gold' : undefined}>{letter}</Bead>
                 </button>
               )

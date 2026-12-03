@@ -281,3 +281,25 @@ test('once there are many letters, they are laid out like a keyboard', () => {
   click('drill')
   expect(letters()).toBe('QWERTYUIOPASDFGHJKLZXCVBNM')
 })
+
+test('numbers and punctuation can be typed and tapped', () => {
+  renderAt('/learn/31')
+  click('drill')
+  const names: Record<string, string> = { '.': 'period', ',': 'comma', '?': 'question mark' }
+  const first = heard()
+  press(first)
+  pass(1000)
+  click(names[heard()])
+  pass(1000)
+  expect(screen.getByText('22 left')).toBeInTheDocument()
+  press('k')
+  expect(screen.getByRole('status')).toHaveTextContent(`that was ${names[heard()] ?? heard()}`)
+})
+
+test('a missed group is quoted, so its own punctuation stays clear', () => {
+  renderAt('/learn/31')
+  click('copy')
+  const group = heard()
+  for (const c of group) press(c === 'K' ? 'm' : 'k')
+  expect(screen.getByRole('status').textContent).toMatch(new RegExp(`^it was “${group.replace(/[.?]/, '\\$&')}”, not “[KM]+”$`))
+})

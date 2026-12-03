@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { nameOf } from '../content/morse'
 import { missedLetters, score, type Tally } from '../lib/tally'
 import { usePlayer } from '../lib/usePlayer'
 import Bead from './Bead'
@@ -25,7 +26,7 @@ export default function Results({ tally, note, children }: { tally: Tally; note?
           <ul aria-labelledby="missed">
             {missed.map((letter) => (
               <li key={letter}>
-                <button type="button" aria-label={`play ${letter}`} onClick={() => play(letter)}>
+                <button type="button" aria-label={`play ${nameOf(letter)}`} onClick={() => play(letter)}>
                   <Bead>{letter}</Bead>
                 </button>
               </li>

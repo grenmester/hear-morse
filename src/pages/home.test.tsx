@@ -27,11 +27,11 @@ test('returning learners continue where they left off', () => {
 
 test('every lesson can be opened', () => {
   renderAt('/')
-  expect(within(screen.getByRole('navigation', { name: 'lessons' })).getAllByRole('link')).toHaveLength(25)
+  expect(within(screen.getByRole('navigation', { name: 'lessons' })).getAllByRole('link')).toHaveLength(31)
 })
 
 test('an address for a missing lesson goes home', () => {
-  renderAt('/learn/26')
+  renderAt('/learn/32')
   expect(screen.getByRole('heading', { level: 1, name: 'learn morse code by ear' })).toBeInTheDocument()
 })
 

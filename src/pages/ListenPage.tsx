@@ -3,7 +3,7 @@ import LetterKeys from '../components/LetterKeys'
 import LetterSetPicker from '../components/LetterSetPicker'
 import Listen from '../components/Listen'
 import { SITE } from '../content/site'
-import type { Letter } from '../content/morse'
+import { nameOf, type Letter } from '../content/morse'
 import { answerCard, createDeck, currentCard } from '../lib/deck'
 import { lettersFor } from '../lib/letterSet'
 import { useAfter } from '../lib/useAfter'
@@ -55,7 +55,7 @@ function Cards({ letters }: { letters: Letter[] }) {
     <section className="ask">
       <Listen prompt={prompt} answer={answered ? letter : null} />
       <p className="feedback" role="status">
-        {deck.missed && !answered ? `that was ${letter}. hear it again or type ${letter}` : ''}
+        {deck.missed && !answered ? `that was ${nameOf(letter)}. hear it again or type ${nameOf(letter)}` : ''}
       </p>
       <LetterKeys letters={letters} onLetter={answer} />
       <p className="stats">{`${right} of ${total} right · streak ${streak} · best ${best}`}</p>

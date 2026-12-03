@@ -4,7 +4,7 @@ import LetterKeys from '../../components/LetterKeys'
 import Listen from '../../components/Listen'
 import Results from '../../components/Results'
 import { lettersUpTo, type Lesson } from '../../content/course'
-import type { Letter } from '../../content/morse'
+import { nameOf, type Letter } from '../../content/morse'
 import { answerDrill, createDrill, drillLeft, isDrillDone, type DrillState } from '../../lib/drill'
 import { useAfter } from '../../lib/useAfter'
 import { useKeys } from '../../lib/useKeys'
@@ -54,7 +54,7 @@ function Drill({ lesson, drill, setDrill }: { lesson: Lesson; drill: DrillState;
       <p className="count">{drillLeft(drill)} left</p>
       <Listen prompt={prompt} answer={answered ? letter : null} />
       <p className="feedback" role="status">
-        {drill.missed && !answered ? `that was ${letter}. hear it again or type ${letter}` : ''}
+        {drill.missed && !answered ? `that was ${nameOf(letter)}. hear it again or type ${nameOf(letter)}` : ''}
       </p>
       <LetterKeys letters={pool} onLetter={answer} />
       <div className="strung" aria-hidden="true">
