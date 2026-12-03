@@ -1,0 +1,10 @@
+node_modules
+dist
+*.local
+.env*
+.vercel
+.DS_Store
+
+# Personal, local-only notes for working on this project
+CLAUDE.local.md
+notes/
