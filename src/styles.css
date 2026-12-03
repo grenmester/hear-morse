@@ -1,0 +1,173 @@
+@font-face {
+  font-family: Fredoka;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(/fonts/fredoka-latin.woff2) format('woff2');
+}
+
+:root {
+  --bg: #bfe3cf;
+  --ink: #26234d;
+  --bead: #ffffff;
+  --bead-edge: #d5dbe6;
+  --gold: #ffd54a;
+  --gold-edge: #e5b21f;
+  --dim: #a3cfb6;
+  --dit: #b8245a;
+  --dah: #3d63dd;
+  --thread: linear-gradient(var(--ink), var(--ink)) center / 100% 3px no-repeat;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 500 18px/1.4 Fredoka, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--ink); color: var(--bg); }
+h1, h2, p, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2, p { text-wrap: balance; }
+a { color: inherit; }
+button, select { font: inherit; color: inherit; }
+button { padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 12px; }
+main:focus, h2:focus { outline: none; }
+.sr-only, .typing { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; left: 12px; top: -80px; padding: 10px 16px; background: var(--ink); color: var(--bead); }
+.skip-link:focus { top: 12px; z-index: 2; }
+
+.site { min-height: 100dvh; display: flex; flex-direction: column; max-width: 1080px; margin: 0 auto; padding: 0 20px 24px; }
+.site-header a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration: none; }
+main { flex: 1; display: flex; flex-direction: column; }
+
+.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 26px; border-radius: 99px; text-decoration: none; }
+.primary { background: var(--ink); color: var(--bead); }
+.primary:hover { background: #3b3770; }
+.secondary { border: 2px solid var(--ink); }
+.secondary:hover { background: var(--dim); }
+.text-button { min-height: 44px; padding: 0 8px; text-decoration: underline; text-underline-offset: 5px; }
+.text-button:hover { text-decoration-thickness: 3px; }
+
+.bead { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 24%; background: var(--bead); box-shadow: inset 0 -0.12em 0 var(--bead-edge); font-weight: 600; line-height: 1; }
+.bead.gold { background: var(--gold); box-shadow: inset 0 -0.12em 0 var(--gold-edge); }
+.bead.dim { background: var(--dim); box-shadow: none; }
+
+/* home */
+.home { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding-top: clamp(12px, 5vh, 56px); }
+.home h1 { font-size: clamp(2.5rem, 8vw, 4.2rem); line-height: 1.04; font-weight: 600; letter-spacing: -0.02em; }
+.home .lesson-list { margin-top: 20px; }
+
+.lesson-list { width: 100%; }
+.lesson-list ol { display: grid; grid-template-columns: repeat(6, 1fr); row-gap: 16px; font-size: 26px; }
+.lesson-list li { position: relative; background: var(--thread); }
+.lesson-list .pair { grid-column: span 2; }
+.lesson-list a, .lesson-list li > [aria-hidden] { position: relative; display: grid; padding: 0 8px; text-decoration: none; }
+.lesson-list .pair a { grid-template-columns: 1fr 1fr; gap: 16px; }
+.lesson-list a:hover .bead, .lesson-list [aria-current] .bead { outline: 3px solid var(--ink); }
+.tick { position: absolute; right: 2px; top: -6px; width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: var(--ink); fill: none; stroke: var(--bead); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Every lesson on one vertical string. */
+.sidebar { width: 148px; max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--bg); color: var(--ink); overscroll-behavior: contain; animation: slide-in 0.3s cubic-bezier(0.2, 1, 0.3, 1); }
+.sidebar::backdrop { background: rgb(38 35 77 / 0.45); }
+.sidebar > div { display: grid; justify-items: center; }
+.sidebar .text-button { position: sticky; top: 0; z-index: 1; width: 100%; min-height: 52px; background: var(--bg); }
+.sidebar .lesson-list ol { grid-template-columns: 1fr; row-gap: 0; }
+.sidebar .lesson-list li { grid-column: auto; background: linear-gradient(var(--ink), var(--ink)) center / 3px 100% no-repeat; }
+.sidebar .lesson-list a, .sidebar .lesson-list li > [aria-hidden] { grid-template-columns: 52px; justify-content: center; gap: 12px; width: 68px; margin: 0 auto; padding: 6px 8px; }
+.sidebar .tick { top: 0; }
+@keyframes slide-in { from { transform: translateX(100%); } }
+
+.site-footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; padding-top: 20px; font-size: 16px; }
+.site-footer ul { display: flex; gap: 16px; }
+.site-footer a { text-underline-offset: 4px; }
+
+/* lesson */
+.lesson { flex: 1; display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 720px; margin: 0 auto; }
+.lesson > header, .lesson-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+.lesson h1 { font-size: 26px; font-weight: 600; }
+.steps { display: flex; justify-content: space-between; background: var(--thread); }
+.steps button { min-height: 44px; padding: 0 15px; border-radius: 99px; background: var(--bead); }
+.steps button:hover { background: var(--bead-edge); }
+.steps [aria-current], .steps [aria-current]:hover { background: var(--ink); color: var(--bead); }
+.lesson section { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+.lesson-tools { position: relative; border-top: 2px solid var(--dim); padding-top: 8px; }
+.mark { min-height: 44px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 99px; }
+.mark:hover { background: var(--dim); }
+.speed-panel { position: absolute; z-index: 1; right: 0; bottom: calc(100% + 10px); width: min(100%, 360px); display: grid; gap: 10px; padding: 16px; border-radius: 20px; background: var(--ink); color: var(--bead); }
+.speed-panel label { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.speed-panel select { min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--bead); color: var(--ink); }
+.speed-panel :focus-visible { outline-color: var(--gold); }
+
+.prompt { display: grid; justify-items: center; gap: 8px; }
+.prompt .bead { width: 112px; font-size: 70px; }
+.icon { width: 48%; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.icon[data-icon='play'] { fill: var(--ink); }
+.prompt:hover .bead { filter: brightness(0.97); }
+.cards { display: flex; justify-content: center; gap: 24px; }
+.card { display: grid; justify-items: center; gap: 6px; }
+.card .rhythm { margin: 8px 0; }
+.spoken { font-size: 24px; }
+.card strong { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+.listen { display: grid; justify-items: center; gap: 10px; }
+.switches { display: flex; gap: 24px; }
+.switch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+.track { width: 48px; height: 28px; border: 2px solid var(--ink); border-radius: 99px; padding: 3px; }
+.track::before { content: ''; display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); transition: transform 0.2s cubic-bezier(0.2, 1, 0.3, 1); }
+[aria-checked='true'] .track { background: var(--gold); }
+[aria-checked='true'] .track::before { transform: translateX(20px); }
+
+/* Each bead lights once, in its own small spot: at 20 wpm, a large flashing area could cause seizures. */
+.rhythm-row { min-height: 24px; }
+.rhythm { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; }
+.strand { display: inline-flex; gap: 4px; padding: 0 6px; background: var(--thread); }
+.rhythm i { width: 20px; height: 20px; border-radius: 10px; background: var(--dim); }
+.rhythm .dah { width: 44px; }
+.rhythm .dit.on { background: var(--dit); }
+.rhythm .dah.on { background: var(--dah); }
+/* While answering, beads (and thread) that haven't played yet would give the letter away. */
+.ask .strand { background: none; }
+.ask .rhythm i:not(.on) { visibility: hidden; }
+
+.lesson .ask { position: relative; justify-content: flex-start; padding-top: clamp(0px, 5vh - 34px, 40px); }
+.count { position: absolute; right: 0; top: 0; font-variant-numeric: tabular-nums; }
+.feedback { min-height: 1.4em; }
+.keys { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
+.keys .bead { width: 68px; font-size: 36px; }
+.keys button:disabled { cursor: default; }
+.keys button:disabled .bead { background: var(--dim); box-shadow: none; }
+.what-next { display: flex; justify-content: center; align-items: center; gap: 12px; min-height: 52px; }
+.keys button:enabled:hover .bead { background: var(--gold); }
+.keys button:enabled:active .bead { transform: translateY(3px); }
+.slots { display: flex; justify-content: center; gap: 6px; padding: 0 16px; background: var(--thread); }
+.slots .bead { width: 48px; font-size: 28px; }
+.strung { display: flex; justify-content: center; align-items: center; gap: 2px; width: 100%; min-height: 28px; background: var(--thread); }
+.strung .bead { width: 25px; font-size: 15px; }
+
+.results h2 { font-size: clamp(2.5rem, 9vw, 4rem); line-height: 1.1; font-weight: 600; }
+.missed ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; background: var(--thread); }
+.missed .bead { width: 52px; font-size: 28px; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
+
+@media (max-width: 600px) {
+  .site { padding-bottom: 10px; }
+  .site-header a { min-height: 44px; }
+  /* A lesson fills the screen; the footer is a scroll away. */
+  .lesson { gap: 10px; min-height: calc(100dvh - 54px); }
+  .lesson section { gap: 8px; }
+  .ask .prompt { gap: 4px; }
+  .ask .prompt .bead { width: 80px; font-size: 50px; }
+  .ask .listen { gap: 4px; }
+  .keys { gap: 7px; }
+  .keys .bead { width: 50px; font-size: 28px; }
+  .ask .rhythm { gap: 6px; }
+  .ask .strand { gap: 2px; padding: 0 3px; }
+  .ask .rhythm i { width: 13px; height: 16px; }
+  .ask .rhythm .dah { width: 28px; }
+  .slots .bead { width: 42px; }
+}
+
+@media (min-width: 860px) {
+  .home .lesson-list ol { grid-template-columns: repeat(13, 1fr); row-gap: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+}
