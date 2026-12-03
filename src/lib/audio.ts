@@ -45,6 +45,36 @@ export function playTones(marks: Mark[], audible: boolean, lead: number): void {
   }
 }
 
+let releaseKey: (() => void) | null = null
+
+/** Sounds a steady tone while the sender's key is down. */
+export function keyDown(audible: boolean): void {
+  keyUp()
+  stopTones()
+  if (!audible || typeof AudioContext === 'undefined') return
+  context ??= new AudioContext()
+  if (context.state !== 'running') void context.resume()
+  const clock = context
+  const tone = clock.createOscillator()
+  const gain = clock.createGain()
+  tone.frequency.value = PITCH
+  gain.gain.setValueAtTime(0, clock.currentTime)
+  gain.gain.linearRampToValueAtTime(VOLUME, clock.currentTime + RAMP)
+  tone.connect(gain).connect(clock.destination)
+  tone.start()
+  releaseKey = () => {
+    const now = clock.currentTime
+    gain.gain.cancelScheduledValues(now)
+    gain.gain.setTargetAtTime(0, now, RAMP)
+    tone.stop(now + RAMP * 8)
+  }
+}
+
+export function keyUp(): void {
+  releaseKey?.()
+  releaseKey = null
+}
+
 export function stopTones(): void {
   stopCurrent?.()
   stopCurrent = null

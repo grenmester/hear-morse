@@ -33,8 +33,15 @@ export function usePlayer() {
     [wpm, spacing, sound, stop],
   )
 
+  /** Stops and lights every bead again. */
+  const cancel = useCallback(() => {
+    stop()
+    setPlaying(false)
+    setShown(Infinity)
+  }, [stop])
+
   useEffect(() => stop, [stop])
-  return { play, shown, playing }
+  return { play, cancel, shown, playing }
 }
 
 export interface Prompt {
