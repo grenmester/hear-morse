@@ -5,8 +5,7 @@ Guidance for Claude (and other contributors) working in this repo.
 ## Project
 
 **hear-morse**: a free, minimal website that teaches Morse code **by ear**, in five-minute
-lessons, then lets you challenge friends. Public repo, portfolio piece, deployed to Vercel
-at `hear-morse.vercel.app`.
+lessons. Public repo, portfolio piece, deployed to Vercel at `hear-morse.vercel.app`.
 
 Start with `docs/BRIEF.md`: what we're building, for whom, and why (owner-approved
 direction).
