@@ -17,9 +17,9 @@ test('letters are spoken the way operators say them', () => {
   expect(spoken('S')).toBe('di-di-dit')
 })
 
-test('each ready lesson has a memory hook whose beats match the code', () => {
-  for (const letter of COURSE.filter((l) => l.ready).flatMap((l) => l.letters)) {
-    const beats = HOOKS[letter]!.map((b) => (b.long ? '-' : '.')).join('')
+test('every letter has a memory hook whose beats match its code', () => {
+  for (const letter of Object.keys(MORSE) as Letter[]) {
+    const beats = HOOKS[letter].map((b) => (b.long ? '-' : '.')).join('')
     expect(beats, letter).toBe(MORSE[letter])
   }
 })
@@ -28,7 +28,7 @@ test('a lesson builds on the letters before it', () => {
   expect(lettersUpTo(getLesson(3)!)).toEqual(['K', 'M', 'R', 'S'] satisfies Letter[])
 })
 
-test('only ready lessons open from an address', () => {
-  expect(lessonFromParam('5')?.letters).toEqual(['A'])
-  for (const bad of ['6', '0', '1.0', 'x', undefined]) expect(lessonFromParam(bad)).toBeUndefined()
+test('lessons open from their own address only', () => {
+  expect(lessonFromParam('25')?.letters).toEqual(['X'])
+  for (const bad of ['26', '0', '1.0', 'x', undefined]) expect(lessonFromParam(bad)).toBeUndefined()
 })

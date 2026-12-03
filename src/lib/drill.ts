@@ -12,7 +12,8 @@ export interface DrillState {
   requeued: number
 }
 
-const LENGTH = 12
+const MIN_LENGTH = 12
+const MAX_LENGTH = 24
 /** Chance that a prompt is a new letter, when the last one wasn't. */
 const FRESH_CHANCE = 0.45
 const REQUEUE_GAP = 3
@@ -20,25 +21,31 @@ const MAX_REQUEUES = 8
 
 /**
  * Builds a drill: the new letters first, then a mix of everything in `pool`, leaning on the new
- * ones. No letter plays twice in a row, except in a two-letter drill, where that rule would give
+ * ones. Every letter comes up, until there are too many to fit in a short drill. No letter plays twice in a row, except in a two-letter drill, where that rule would give
  * every answer away.
  */
 export function createDrill(fresh: Letter[], pool: Letter[], rng: Rng): DrillState {
   const queue = [...fresh]
-  const length = Math.max(LENGTH, pool.length + 6)
+  const wanted = Math.ceil(pool.length * 1.5)
+  const length = Math.min(MAX_LENGTH, Math.max(MIN_LENGTH, wanted))
   while (queue.length < length) {
     const unseen = pool.filter((l) => !queue.includes(l))
     const options = pool.filter((l) => !tooSoon(queue, l, pool.length))
     const freshOptions = options.filter((l) => fresh.includes(l))
     const oldOptions = options.filter((l) => !fresh.includes(l))
-    if (unseen.length >= length - queue.length) queue.push(pick(unseen, rng))
+    if (wanted <= MAX_LENGTH && unseen.length >= length - queue.length) queue.push(pick(unseen, rng))
     else if (!oldOptions.length || (freshOptions.length && rng() < FRESH_CHANCE)) queue.push(pick(freshOptions, rng))
-    else queue.push(pick(oldOptions, rng))
+    else queue.push(pick(preferUnseen(oldOptions, queue), rng))
   }
   return { queue, index: 0, tally: {}, missed: false, requeued: 0 }
 }
 
 const pick = (letters: Letter[], rng: Rng) => letters[Math.floor(rng() * letters.length)]
+
+function preferUnseen(letters: Letter[], queue: Letter[]): Letter[] {
+  const unseen = letters.filter((l) => !queue.includes(l))
+  return unseen.length ? unseen : letters
+}
 
 function tooSoon(queue: Letter[], letter: Letter, poolSize: number): boolean {
   if (poolSize > 2) return queue[queue.length - 1] === letter

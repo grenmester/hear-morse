@@ -270,3 +270,14 @@ test('the speed panel closes with Escape or a click elsewhere', () => {
   fireEvent.pointerDown(document.body)
   expect(screen.queryByLabelText('letter speed')).not.toBeInTheDocument()
 })
+
+test('once there are many letters, they are laid out like a keyboard', () => {
+  const letters = () => within(screen.getByRole('group', { name: 'letters' })).getAllByRole('button').map((b) => b.textContent).join('')
+  const { unmount } = renderAt('/learn/5')
+  click('drill')
+  expect(letters()).toBe('KMRSUA')
+  unmount()
+  renderAt('/learn/25')
+  click('drill')
+  expect(letters()).toBe('QWERTYUIOPASDFGHJKLZXCVBNM')
+})

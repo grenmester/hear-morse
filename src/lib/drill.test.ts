@@ -9,18 +9,33 @@ const start = (id: number, seed: number) => {
   return createDrill(lesson.letters, lettersUpTo(lesson), seededRng(seed))
 }
 const queue = (id: number, seed: number) => start(id, seed).queue
-const ready = COURSE.filter((l) => l.ready).map((l) => l.id)
+const all = COURSE.map((l) => l.id)
+const SHORT = 24
 
-test.each(ready)('lesson %i opens with its new letters and covers everything learned', (id) => {
+test.each(all)('lesson %i opens with its new letters and stays short', (id) => {
   const lesson = getLesson(id)!
   for (const seed of SEEDS) {
     const q = queue(id, seed)
     expect(new Set(q.slice(0, lesson.letters.length))).toEqual(new Set(lesson.letters))
-    expect(new Set(q)).toEqual(new Set(lettersUpTo(lesson)))
+    expect(q.length).toBeLessThanOrEqual(SHORT)
   }
 })
 
-test.each(ready.filter((id) => id > 1))('lesson %i never plays a letter twice in a row', (id) => {
+test.each(all.filter((id) => id <= 15))('lesson %i covers everything learned so far', (id) => {
+  for (const seed of SEEDS) expect(new Set(queue(id, seed))).toEqual(new Set(lettersUpTo(getLesson(id)!)))
+})
+
+test.each([16, 25])('lesson %i, too big to cover everything, mixes in many different letters', (id) => {
+  for (const seed of SEEDS) expect(new Set(queue(id, seed)).size).toBeGreaterThanOrEqual(10)
+})
+
+test.each([5, 12, 25])('lesson %i keeps bringing its new letter back through the second half', (id) => {
+  const [letter] = getLesson(id)!.letters
+  const late = SEEDS.map((seed) => queue(id, seed)).map((q) => q.slice(q.length / 2).filter((l) => l === letter).length)
+  expect(late.reduce((a, b) => a + b) / SEEDS.length).toBeGreaterThan(1)
+})
+
+test.each(all.filter((id) => id > 1))('lesson %i never plays a letter twice in a row', (id) => {
   for (const seed of SEEDS) queue(id, seed).slice(1).forEach((l, i, rest) => expect(l, rest.join('')).not.toBe(queue(id, seed)[i]))
 })
 
@@ -42,8 +57,8 @@ test('a new letter does not simply take every other turn', () => {
 })
 
 test('a new letter comes up more than any other', () => {
-  const all = SEEDS.flatMap((seed) => queue(5, seed))
-  const share = (l: string) => all.filter((x) => x === l).length / all.length
+  const drilled = SEEDS.flatMap((seed) => queue(5, seed))
+  const share = (l: string) => drilled.filter((x) => x === l).length / drilled.length
   for (const l of 'KMRSU') expect(share('A')).toBeGreaterThan(share(l) * 1.5)
 })
 
@@ -69,7 +84,7 @@ test('a miss stays until corrected, counts once, and comes back soon', () => {
   expect(d.queue.slice(1, 6)).toContain(letter)
 })
 
-test.each(ready)('lesson %i: a drill of constant misses still ends, with no back-to-back repeats added', (id) => {
+test.each(all)('lesson %i: a drill of constant misses still ends, with no back-to-back repeats added', (id) => {
   let d = start(id, 7)
   const length = d.queue.length
   while (!isDrillDone(d)) {

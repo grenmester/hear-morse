@@ -25,15 +25,13 @@ test('returning learners continue where they left off', () => {
   expect(screen.getByRole('link', { name: 'continue: lesson 2' })).toHaveAttribute('href', '/learn/2')
 })
 
-test('lessons that are not ready are listed but cannot be opened', () => {
+test('every lesson can be opened', () => {
   renderAt('/')
-  expect(screen.getByRole('link', { name: 'lesson 5: A' })).toBeInTheDocument()
-  expect(screen.queryByRole('link', { name: /lesson 6/ })).not.toBeInTheDocument()
-  expect(screen.getByText('lesson 6: P, coming soon')).toBeInTheDocument()
+  expect(within(screen.getByRole('navigation', { name: 'lessons' })).getAllByRole('link')).toHaveLength(25)
 })
 
 test('an address for a missing lesson goes home', () => {
-  renderAt('/learn/6')
+  renderAt('/learn/26')
   expect(screen.getByRole('heading', { level: 1, name: 'learn morse code by ear' })).toBeInTheDocument()
 })
 

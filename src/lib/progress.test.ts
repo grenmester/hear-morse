@@ -1,4 +1,5 @@
 import { expect, test, vi } from 'vitest'
+import { COURSE } from '../content/course'
 import { loadProgress, nextLessonId, resetProgress, setComplete } from './progress'
 
 test('lessons can be marked complete and unmarked', () => {
@@ -19,10 +20,10 @@ test('damaged saved progress is ignored', () => {
   expect(loadProgress()).toEqual([])
 })
 
-test('the next lesson is the first unfinished one that is ready', () => {
+test('the next lesson is the first unfinished one', () => {
   expect(nextLessonId([])).toBe(1)
   expect(nextLessonId([1, 3])).toBe(2)
-  expect(nextLessonId([1, 2, 3, 4, 5])).toBe(5)
+  expect(nextLessonId(COURSE.map((l) => l.id))).toBe(25)
 })
 
 test('progress works with storage blocked', () => {

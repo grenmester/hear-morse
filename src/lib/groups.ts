@@ -1,4 +1,5 @@
-import { lettersUpTo, WORDS, type Lesson } from '../content/course'
+import { lettersUpTo, type Lesson } from '../content/course'
+import { WORDS } from '../content/words'
 import { shuffle, type Rng } from './rng'
 
 /**

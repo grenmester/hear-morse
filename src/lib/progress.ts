@@ -23,8 +23,7 @@ export function resetProgress(): void {
   writeJson(KEY, [])
 }
 
-/** The first ready lesson not yet completed; the last ready one once they're all done. */
+/** The first lesson not yet completed; the last one once they're all done. */
 export function nextLessonId(completed: number[]): number {
-  const ready = COURSE.filter((l) => l.ready)
-  return (ready.find((l) => !completed.includes(l.id)) ?? ready[ready.length - 1]).id
+  return (COURSE.find((l) => !completed.includes(l.id)) ?? COURSE[COURSE.length - 1]).id
 }
