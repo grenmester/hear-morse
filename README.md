@@ -8,10 +8,13 @@
 
 ## What you can do
 
-- **Lessons**: 25 short lessons, one new letter at a time. Meet the letter's sound, drill it, copy
-  short words, then practice. Open any part in any order.
+- **Lessons**: 25 short lessons, one new letter at a time, then 6 more for numbers and punctuation.
+  Meet the letter's sound, drill it, copy short words, then practice. Open any part in any order.
 - **Listen**: endless flashcards for the ear. Misses come back soon.
+- **Send**: tap out letters and words, and see your rhythm next to the ideal one. It adjusts to your
+  speed.
 - **Test**: copy words as fast as you can, and get your speed and accuracy.
+- **Translate**: type a message to hear it, see it as beads, and copy the dots and dashes.
 
 Can't use sound? Turn on "show it" to see each rhythm as short and long beads while it plays.
 Everything works with a keyboard, a mouse or a phone, and your progress stays in your browser.
@@ -27,12 +30,12 @@ words a minute. hear-morse uses two proven ideas instead:
 ## Other places to learn
 
 There's a generous community around Morse code, and many people use a few of these together.
-hear-morse is meant as a gentle start: short lessons, letters only, nothing to set up. When you want
+hear-morse is meant as a gentle start: short lessons and nothing to set up. When you want
 more, or something different, try these:
 
 | If you'd like to... | Try | What you'll find there |
 | --- | --- | --- |
-| practice **sending** | [Morse Code Generator's keyer](https://morsecodegenerator.com/keyer/) | Tap a key and it decodes you live and scores your timing. Also has a daily challenge and printable worksheets. |
+| do more **sending** | [Morse Code Generator's keyer](https://morsecodegenerator.com/keyer/) | Tap a key and it decodes you live and scores your timing. Also has a daily challenge and printable worksheets. |
 | learn to listen **and** send | [learnmorse.app](https://learnmorse.app/) | Hear letters, send them back, then copy words. Has leaderboards. |
 | get ready for **ham radio** | [Morsey](https://morsey.net/learn/) | A 40-lesson course with callsigns, a paddle keyer and practice contacts. Open source. |
 | **talk to other learners** | [RESONIK CW Trainer](https://cw.mikroutik.com/) | Live contacts on a simulated radio band, and a way for teachers to bring a class together. |

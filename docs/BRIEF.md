@@ -61,9 +61,9 @@ The first version (MVP) is marked; the rest come later.
 2. **Listen** (MVP): endless audio flashcards over learned / all / custom characters.
 3. **Test** (MVP): a copy-by-ear test, by word count (time mode later), reporting wpm and
    accuracy. No challenge links (owner decision).
-4. **Send** (later, headline feature): key with Space or a big on-screen button; decode live;
-   show your rhythm against the ideal ("your dah was short"), adapting to the sender's speed.
-5. **Convert** (later): text → Morse as audio (downloadable), flashing light and dot-dash.
+4. **Send**: key with Space or a big on-screen button. Judges each letter by the sender's own speed
+   and shows their rhythm against the ideal ("your last dah was a little short").
+5. **Translate**: text → Morse as audio, beads and dot-dash. Downloadable audio may come later.
 
 Always: themes, keyboard-first controls, phone layout, feedback form, cookie-free analytics,
 link preview image, page titles, sitemap.
@@ -88,8 +88,8 @@ Letter beads on a thread, like a friendship bracelet: dits are round beads and d
 
 Built with these defaults, still open to change:
 
-- **Character set and order.** Letters only, starting K M R S U A P T L O W I. Digits and
-  punctuation later?
+- **Character set and order.** Letters first, starting K M R S U A P T L O W I, then lessons for
+  digits and punctuation (. , ?).
 - **Default speeds.** Characters at 20 wpm, spaced for about 8 wpm overall.
 - **Memory hooks.** Shown when a character is introduced.
 - **Time mode** for the test: later.
