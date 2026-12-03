@@ -13,8 +13,14 @@ const problems = async (container: HTMLElement) => {
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)
 }
 
-test('the home page has no detectable accessibility problems', async () => {
-  expect(await problems(renderAt('/').container)).toEqual([])
+test.each(['/', '/listen', '/test', '/feedback'])('%s has no detectable accessibility problems', async (path) => {
+  expect(await problems(renderAt(path).container)).toEqual([])
+})
+
+test('picking letters has none either', async () => {
+  const { container } = renderAt('/listen')
+  fireEvent.click(screen.getByRole('button', { name: 'my pick' }))
+  expect(await problems(container)).toEqual([])
 })
 
 test.each(['meet', 'drill', 'copy', 'practice'])('the %s part of a lesson has none either, with its panels open', async (part) => {

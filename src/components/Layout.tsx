@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react'
-import { Link, Outlet } from 'react-router'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { SITE } from '../content/site'
 import SocialLinks from './SocialLinks'
 
@@ -12,6 +12,7 @@ function releaseFocus(e: MouseEvent) {
 }
 
 export default function Layout() {
+  const { pathname } = useLocation()
   return (
     <div className="site" onClick={releaseFocus}>
       <a className="skip-link" href="#main">
@@ -19,6 +20,13 @@ export default function Layout() {
       </a>
       <header className="site-header">
         <Link to="/">{SITE.name}</Link>
+        <nav aria-label="site">
+          <NavLink to="/" end>
+            lessons
+          </NavLink>
+          <NavLink to="/listen">listen</NavLink>
+          <NavLink to="/test">test</NavLink>
+        </nav>
       </header>
       <main id="main" tabIndex={-1}>
         <Outlet />
@@ -28,8 +36,10 @@ export default function Layout() {
           made by {SITE.author.name} ({SITE.author.handle})
         </p>
         <SocialLinks />
-        {/* Placeholders until the feedback form and the public repo exist. */}
-        <p>feedback and source code: coming soon</p>
+        <p>
+          <Link to={`/feedback?from=${encodeURIComponent(pathname)}`}>send feedback</Link>
+          <a href={SITE.repo}>source</a>
+        </p>
       </footer>
     </div>
   )
